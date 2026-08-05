@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio of Mormukut Singh Chauhan, a Cybersecurity, Cloud and Automation Engineer focused on Linux, AWS, Azure, security operations and reliable infrastructure.">
   <meta name="theme-color" content="#10251f">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Mormukut Singh Chauhan | Cybersecurity, Cloud & Automation Engineer">
+  <meta property="og:description" content="Secure Linux and cloud infrastructure, practical automation and security operations.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mormukutsinghportfolio.netlify.app/">
+  <link rel="canonical" href="https://mormukutsinghportfolio.netlify.app/">
   <title>Mormukut Singh Chauhan | Cybersecurity, Cloud & Automation Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +33,7 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
     body {
       margin: 0;
       color: var(--ink);
@@ -35,6 +42,22 @@
       line-height: 1.65;
     }
     a { color: inherit; }
+    button { font: inherit; }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 50;
+      padding: 10px 14px;
+      border-radius: 9px;
+      color: var(--forest);
+      background: var(--mint);
+      font-size: .85rem;
+      font-weight: 700;
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
     .shell { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
     .eyebrow {
       margin: 0 0 12px;
@@ -93,6 +116,34 @@
       border: 1px solid rgba(188,235,210,.4);
       border-radius: 999px;
     }
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid rgba(188,235,210,.35);
+      border-radius: 10px;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+    }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+      display: block;
+      width: 17px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      content: "";
+      transition: transform .2s ease;
+    }
+    .menu-toggle span { position: relative; }
+    .menu-toggle span::before { position: absolute; top: -6px; }
+    .menu-toggle span::after { position: absolute; top: 6px; }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
 
     .hero {
       position: relative;
@@ -163,6 +214,17 @@
       color: #c8d9d0;
       font-size: clamp(1.05rem, 2vw, 1.28rem);
     }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      color: #9eb9ac;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta span::before { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); content: ""; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
     .button {
       display: inline-flex;
@@ -249,6 +311,15 @@
     .project-index { color: var(--mint); font-family: "Space Grotesk", sans-serif; font-size: .82rem; font-weight: 700; }
     .project h3 { margin-top: 32px; font-size: 1.55rem; }
     .project p { margin: 14px 0 22px; color: #b4c9bf; font-size: .92rem; }
+    .project-impact {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 0 0 22px;
+    }
+    .project-impact div { padding: 10px 12px; border-left: 2px solid var(--teal); background: rgba(255,255,255,.045); }
+    .project-impact strong { display: block; color: #fff; font-family: "Space Grotesk", sans-serif; font-size: .82rem; }
+    .project-impact span { display: block; margin-top: 2px; color: #9eb9ac; font-size: .7rem; }
     .project .tag { border-color: rgba(188,235,210,.2); color: #c6ded2; background: transparent; }
     .project-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; color: var(--mint); font-size: .88rem; font-weight: 700; text-decoration: none; }
     .project-link:hover { color: #fff; }
@@ -286,12 +357,26 @@
     }
     @media (max-width: 620px) {
       .shell { width: min(100% - 28px, 1160px); }
-      .topbar-inner { min-height: 62px; }
-      .nav { gap: 13px; }
-      .nav a:not(.nav-cta) { display: none; }
-      .nav-cta { padding: 8px 12px; font-size: .8rem; }
+      .topbar-inner { position: relative; min-height: 62px; }
+      .menu-toggle { display: inline-flex; }
+      .nav {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        display: none;
+        width: min(250px, calc(100vw - 28px));
+        padding: 10px;
+        border: 1px solid rgba(188,235,210,.18);
+        border-radius: 14px;
+        background: rgba(16, 37, 31, .98);
+        box-shadow: 0 18px 40px rgba(0,0,0,.2);
+      }
+      .nav.open { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+      .nav.open a { display: block; padding: 10px 12px; }
+      .nav.open .nav-cta { margin-top: 5px; text-align: center; }
       .hero h1 { font-size: clamp(3rem, 16vw, 5rem); }
       .hero-lead { font-size: 1rem; }
+      .hero-meta { display: grid; gap: 7px; }
       section { padding: 72px 0; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stat, .stat:first-child { padding: 22px 14px; border-bottom: 1px solid var(--line); }
@@ -332,29 +417,33 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header id="top" class="topbar">
     <div class="shell topbar-inner">
       <a class="brand" href="#top">Mormukut<span>.dev</span></a>
-      <nav class="nav" aria-label="Primary navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#experience">Experience</a>
         <a href="#work">Work</a>
+        <a href="#toolbox">Toolkit</a>
         <a class="nav-cta" href="#contact">Let's connect</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content">
     <section class="hero">
       <div class="shell hero-inner">
         <div class="hero-copy">
           <div class="hero-kicker">Secure systems. Practical automation.</div>
           <h1>Mormukut Singh <em>Chauhan</em></h1>
           <p class="hero-lead">Cybersecurity, cloud and automation engineer building reliable infrastructure across Linux, AWS, Azure, enterprise identity and network security.</p>
+          <div class="hero-meta"><span>Based in Jaipur, India</span><span>Available for cybersecurity and cloud roles</span></div>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">Explore selected work</a>
-            <a class="button button-ghost" href="https://www.linkedin.com/in/mormukut-singh-chauhan-2870b4401" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
+            <a class="button button-ghost" href="mailto:kanu9264@gmail.com">Start a conversation</a>
           </div>
         </div>
         <aside class="hero-panel" aria-label="Professional focus">
@@ -423,8 +512,8 @@
       <div class="shell">
         <div class="section-heading reveal"><div><p class="eyebrow">Selected work</p><h2>Security projects</h2></div><p class="section-intro">Small, focused builds that show how I approach detection, deception and usable security tooling.</p></div>
         <div class="project-grid">
-          <article class="project reveal"><div class="project-top"><span class="project-index">PROJECT / 01</span><span class="tag">AI security</span></div><h3>DeepGuard-AI</h3><p>AI-based threat detection for phishing, log anomalies and network threats using DistilBERT and Isolation Forest, with FastAPI services and Streamlit dashboards for practical visibility.</p><div class="capability-tags"><span class="tag">DistilBERT</span><span class="tag">Isolation Forest</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span></div><a class="project-link" href="https://github.com/Mormukut976/DeepGuard-AI" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></article>
-          <article class="project reveal"><div class="project-top"><span class="project-index">PROJECT / 02</span><span class="tag">Deception</span></div><h3>Chameleon</h3><p>Cyber deception and honeypot framework with SSH and HTTP capabilities for controlled attacker-behavior analysis, forensic evidence export and investigation workflows.</p><div class="capability-tags"><span class="tag">SSH honeypot</span><span class="tag">HTTP honeypot</span><span class="tag">Forensics</span><span class="tag">Threat research</span></div><a class="project-link" href="https://github.com/Mormukut976/chameleon-cyber-deception" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></article>
+          <article class="project reveal"><div class="project-top"><span class="project-index">PROJECT / 01</span><span class="tag">AI security</span></div><h3>DeepGuard-AI</h3><p>AI-based threat detection for phishing, log anomalies and network threats using DistilBERT and Isolation Forest, with FastAPI services and Streamlit dashboards for practical visibility.</p><div class="project-impact"><div><strong>Focus</strong><span>Threat detection</span></div><div><strong>Output</strong><span>Analyst visibility</span></div></div><div class="capability-tags"><span class="tag">DistilBERT</span><span class="tag">Isolation Forest</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span></div><a class="project-link" href="https://github.com/Mormukut976/DeepGuard-AI" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></article>
+          <article class="project reveal"><div class="project-top"><span class="project-index">PROJECT / 02</span><span class="tag">Deception</span></div><h3>Chameleon</h3><p>Cyber deception and honeypot framework with SSH and HTTP capabilities for controlled attacker-behavior analysis, forensic evidence export and investigation workflows.</p><div class="project-impact"><div><strong>Focus</strong><span>Attacker behavior</span></div><div><strong>Output</strong><span>Forensic evidence</span></div></div><div class="capability-tags"><span class="tag">SSH honeypot</span><span class="tag">HTTP honeypot</span><span class="tag">Forensics</span><span class="tag">Threat research</span></div><a class="project-link" href="https://github.com/Mormukut976/chameleon-cyber-deception" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a></article>
         </div>
       </div>
     </section>
@@ -450,6 +539,20 @@
   <footer><div class="shell footer-inner"><div>© <span id="year"></span> Mormukut Singh Chauhan</div><div class="footer-links"><a href="mailto:kanu9264@gmail.com">Email</a><a href="tel:+918000907924">+91-8000907924</a><a href="https://www.linkedin.com/in/mormukut-singh-chauhan-2870b4401" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Mormukut976" target="_blank" rel="noreferrer">GitHub</a></div></div></footer>
 
   <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteNav = document.getElementById('site-nav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      siteNav.classList.toggle('open', !isOpen);
+    });
+    siteNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      siteNav.classList.remove('open');
+    }));
+
     const sections = [...document.querySelectorAll('main section[id]')];
     const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
     const observer = new IntersectionObserver((entries) => {
