@@ -1,731 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mormukut Singh Chauhan | System Administrator</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --secondary: #1e293b;
-            --accent: #10b981;
-            --light: #f8fafc;
-            --dark: #0f172a;
-            --gray: #64748b;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Mormukut Singh Chauhan, a Cybersecurity, Cloud and Automation Engineer focused on Linux, AWS, Azure, security operations and reliable infrastructure.">
+  <meta name="theme-color" content="#10251f">
+  <title>Mormukut Singh Chauhan | Cybersecurity, Cloud & Automation Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17221f;
+      --muted: #60716b;
+      --paper: #f5f7f3;
+      --card: #ffffff;
+      --forest: #10251f;
+      --forest-2: #18382e;
+      --mint: #bcebd2;
+      --teal: #19866d;
+      --line: #dbe5de;
+      --orange: #f0a35b;
+      --shadow: 0 18px 50px rgba(16, 37, 31, .09);
+      --radius: 18px;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-        }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .shell { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.1; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.04em; }
+    h3 { margin: 0; }
 
-        body {
-            background-color: var(--light);
-            color: var(--secondary);
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header & Navigation */
-        header {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
-            color: white;
-            padding: 2rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .profile-section {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            flex: 1;
-        }
-
-        .profile-img {
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            border: 4px solid var(--primary);
-            object-fit: cover;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-
-        .header-text h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
-
-        .header-text .title {
-            color: var(--accent);
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1rem;
-        }
-
-        .contact-item a {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .contact-item a:hover {
-            color: var(--accent);
-        }
-
-        /* Navigation */
-        nav {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: center;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin: 0;
-        }
-
-        .nav-links a {
-            display: block;
-            padding: 1rem 1.5rem;
-            color: var(--secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-            border-bottom: 3px solid transparent;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary);
-            border-bottom: 3px solid var(--primary);
-            background-color: #f1f5f9;
-        }
-
-        /* Main Content */
-        section {
-            padding: 4rem 0;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--accent);
-            display: inline-block;
-        }
-
-        .card {
-            background: white;
-            border-radius: 10px;
-            padding: 2rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            margin-bottom: 2rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        /* Skills */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .skill-category h3 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .skill-category h3 i {
-            color: var(--primary);
-        }
-
-        .skill-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            background-color: #e2e8f0;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .skill-tag.highlight {
-            background-color: #dbeafe;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-        }
-
-        /* Experience */
-        .experience-item {
-            margin-bottom: 2.5rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .experience-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .exp-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .exp-header h3 {
-            color: var(--secondary);
-            font-size: 1.3rem;
-        }
-
-        .exp-meta {
-            color: var(--gray);
-            font-weight: 500;
-        }
-
-        .exp-company {
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .achievement-list {
-            margin-top: 1rem;
-            padding-left: 1.5rem;
-        }
-
-        .achievement-list li {
-            margin-bottom: 0.5rem;
-            color: var(--secondary);
-        }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .project-content {
-            padding: 1.5rem;
-            flex-grow: 1;
-        }
-
-        .project-content h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-size: 1.3rem;
-        }
-
-        .project-content p {
-            color: var(--gray);
-            margin-bottom: 1rem;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 500;
-            margin-top: auto;
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 3rem 0;
-            text-align: center;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-            margin: 1rem 0;
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-
-        .social-links a:hover {
-            color: var(--accent);
-        }
-
-        .copyright {
-            color: #94a3b8;
-            font-size: 0.9rem;
-            margin-top: 1rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .profile-section {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .header-text h1 {
-                font-size: 2rem;
-            }
-            
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .exp-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .nav-links a {
-                padding: 0.8rem 1rem;
-                font-size: 0.9rem;
-            }
-            
-            section {
-                padding: 2.5rem 0;
-            }
-            
-            .section-title {
-                font-size: 1.7rem;
-            }
-            
-            .card {
-                padding: 1.5rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Header Section -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="profile-section">
-                    <img src="https://res.cloudinary.com/dxqjtil3a/image/upload/v1768805724/download_r0b77k.png" 
-                         alt="Mormukut Singh Chauhan" class="profile-img">
-                    <div class="header-text">
-                        <h1>Mormukut Singh Chauhan</h1>
-                        <div class="title">System Administrator</div>
-                        <div class="contact-info">
-                            <div class="contact-item">
-                                <i class="fas fa-phone"></i>
-                                <a href="tel:+918000907924">+91-8000907924</a>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fas fa-envelope"></i>
-                                <a href="mailto:kanu9264@gmail.com">kanu9264@gmail.com</a>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Jaipur, Rajasthan</span>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fab fa-github"></i>
-                                <a href="https://github.com/Mormukut976" target="_blank">github.com/Mormukut976</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <div class="nav-container">
-                <ul class="nav-links">
-                    <li><a href="#about" class="active">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#education">Education</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="container">
-        <!-- About Section -->
-        <section id="about">
-            <h2 class="section-title">Professional Summary</h2>
-            <div class="card">
-                <p>Experienced System Administrator with expertise in cloud operations, Microsoft 365 administration, Linux/Windows infrastructure, virtualization, and network security. Successfully delivered secure government infrastructure projects (NMC & Dental Council) involving VPN setup, firewall configuration, SSL implementation, compliance monitoring, and access control. Focused on ensuring system reliability, identity security, and infrastructure performance optimization.</p>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-container">
-                <div class="card skill-category">
-                    <h3><i class="fas fa-cloud"></i> Cloud & Virtualization</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag highlight">Microsoft Azure</span>
-                        <span class="skill-tag">Proxmox</span>
-                        <span class="skill-tag">Hyper-V</span>
-                        <span class="skill-tag">Enlight Cloud</span>
-                    </div>
-                </div>
-                
-                <div class="card skill-category">
-                    <h3><i class="fas fa-server"></i> Infrastructure & OS</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag highlight">Windows Server 2016-2022</span>
-                        <span class="skill-tag">Ubuntu Linux</span>
-                        <span class="skill-tag">IIS</span>
-                        <span class="skill-tag">Apache/Nginx</span>
-                        <span class="skill-tag">Tomcat/WildFly</span>
-                    </div>
-                </div>
-                
-                <div class="card skill-category">
-                    <h3><i class="fas fa-shield-alt"></i> Security & Networking</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag highlight">VPN (Site-to-Site/Remote)</span>
-                        <span class="skill-tag">Sophos/Palo Alto/Cisco ASA</span>
-                        <span class="skill-tag">SSL/TLS</span>
-                        <span class="skill-tag">VLAN/NAT/DNS/DHCP</span>
-                        <span class="skill-tag">Azure AD/Intune</span>
-                    </div>
-                </div>
-                
-                <div class="card skill-category">
-                    <h3><i class="fas fa-tools"></i> Tools & Monitoring</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag highlight">Prometheus/Grafana</span>
-                        <span class="skill-tag">cPanel/Plesk/WHM</span>
-                        <span class="skill-tag">NinjaOne</span>
-                        <span class="skill-tag">MySQL/MongoDB</span>
-                        <span class="skill-tag">PowerShell/Bash</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience">
-            <h2 class="section-title">Professional Experience</h2>
-            
-            <div class="card">
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3>System Administrator</h3>
-                            <div class="exp-company">CloudTechTiQ, Jaipur, Rajasthan</div>
-                        </div>
-                        <div class="exp-meta">Aug 2026 – Present</div>
-                    </div>
-                    <ul>
-                        <li>Managed secure infrastructure for government projects (National Medical Commission & Dental Council)</li>
-                        <li>Configured VPN tunnels, firewall policies (Sophos/Palo Alto), SSL certificates, and uptime monitoring</li>
-                        <li>Administered Linux hosting environments with Apache/Nginx/Tomcat/WildFly deployments</li>
-                        <li>Managed Office 365 including SMTP routing, DKIM/SPF/DMARC configuration, mailbox lifecycle</li>
-                        <li>Implemented Prometheus + Grafana for system monitoring, SSL expiry alerts, and performance dashboards</li>
-                    </ul>
-                    <div class="achievement-list">
-                        <strong>Key Achievements:</strong>
-                        <li>Reduced production downtime by 30% through proactive monitoring and alert implementation</li>
-                        <li>Eliminated SSL expiry incidents for government workloads via automated monitoring dashboards</li>
-                        <li>Enhanced O365 mail security through proper DKIM/DMARC alignment and MFA policy enforcement</li>
-                    </div>
-                </div>
-                
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3>System Administrator</h3>
-                            <div class="exp-company">SoftSensor.ai, Jaipur, Rajasthan</div>
-                        </div>
-                        <div class="exp-meta">Apr 2024 – Jul 2025</div>
-                    </div>
-                    <ul>
-                        <li>Managed Azure infrastructure: VMs, NSGs, VPN, backups, VNets, patching, and resource scaling</li>
-                        <li>Executed Intune enrollment, compliance baselines, application deployments, and security policies</li>
-                        <li>Administered Exchange Online mail flow, DNS records (SPF/DKIM/DMARC), spam control</li>
-                        <li>Supported 200+ endpoints with MFA implementation, identity lifecycle management, and licensing</li>
-                        <li>Configured network infrastructure: VLANs, switches, Wi-Fi, firewall rules, and IPsec VPN</li>
-                    </ul>
-                    <div class="achievement-list">
-                        <strong>Key Achievements:</strong>
-                        <li>Reduced user onboarding time by 40% through automated Intune provisioning processes</li>
-                        <li>Successfully enabled hybrid identity and secure mail routing for 200+ users with minimal downtime</li>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects">
-            <h2 class="section-title">Notable Projects</h2>
-            
-            <div class="projects-grid">
-                <!-- Government Projects -->
-                <div class="card project-card">
-                    <div class="project-content">
-                        <h3>National Medical Commission (Govt Healthcare)</h3>
-                        <p>Secure infrastructure deployment for government healthcare platform with Linux hosting, VPN setup, firewall policies, and monitoring solutions.</p>
-                        <div class="skill-items" style="margin: 1rem 0;">
-                            <span class="skill-tag">Linux</span>
-                            <span class="skill-tag">VPN</span>
-                            <span class="skill-tag">Apache/Nginx</span>
-                            <span class="skill-tag">Prometheus</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="card project-card">
-                    <div class="project-content">
-                        <h3>Dental Council (Govt Regulatory Platform)</h3>
-                        <p>Windows Server infrastructure with IIS deployment, SSL implementation, RDP access control, and Grafana dashboards.</p>
-                        <div class="skill-items" style="margin: 1rem 0;">
-                            <span class="skill-tag">Windows Server</span>
-                            <span class="skill-tag">IIS</span>
-                            <span class="skill-tag">SSL/TLS</span>
-                            <span class="skill-tag">Grafana</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Technical Projects -->
-                <div class="card project-card">
-                    <div class="project-content">
-                        <h3>DeepGuard-AI – Threat Detection System</h3>
-                        <p>AI-based multi-modal threat detection system for phishing, log anomalies, and network threats using DistilBERT and Isolation Forest.</p>
-                        <div class="skill-items" style="margin: 1rem 0;">
-                            <span class="skill-tag">AI/ML</span>
-                            <span class="skill-tag">FastAPI</span>
-                            <span class="skill-tag">Streamlit</span>
-                            <span class="skill-tag">Cybersecurity</span>
-                        </div>
-                        <a href="https://github.com/Mormukut976/DeepGuard-AI" target="_blank" class="project-link">
-                            <i class="fab fa-github"></i> View on GitHub
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="card project-card">
-                    <div class="project-content">
-                        <h3>Chameleon – Cyber Deception Framework</h3>
-                        <p>Honeypot framework with SSH/HTTP deception, attacker behavior analysis, and blockchain evidence storage.</p>
-                        <div class="skill-items" style="margin: 1rem 0;">
-                            <span class="skill-tag">Honeypot</span>
-                            <span class="skill-tag">Blockchain</span>
-                            <span class="skill-tag">Forensics</span>
-                            <span class="skill-tag">Security</span>
-                        </div>
-                        <a href="https://github.com/Mormukut976/chameleon-cyber-deception" target="_blank" class="project-link">
-                            <i class="fab fa-github"></i> View on GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section id="education">
-            <h2 class="section-title">Education</h2>
-            <div class="card">
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3>B.Tech in Computer Science Engineering</h3>
-                            <div class="exp-company">CompuCom Institute of Technology, Rajasthan</div>
-                        </div>
-                        <div class="exp-meta">2025</div>
-                    </div>
-                </div>
-                
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3>Higher Secondary Education</h3>
-                            <div class="exp-company">Sweet Red Rose Sr. Sec. School, Rajasthan</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <h3>Let's Connect</h3>
-                <div class="social-links">
-                    <a href="mailto:kanu9264@gmail.com" title="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://github.com/Mormukut976" target="_blank" title="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="tel:+918000907924" title="Phone">
-                        <i class="fas fa-phone"></i>
-                    </a>
-                </div>
-                <p>Open to new opportunities and collaborations in System Administration, Cloud Infrastructure, and Cybersecurity.</p>
-                <div class="copyright">
-                    &copy; 2024 Mormukut Singh Chauhan. All rights reserved.
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                // Remove active class from all links
-                document.querySelectorAll('nav a').forEach(link => {
-                    link.classList.remove('active');
-                });
-                
-                // Add active class to clicked link
-                this.classList.add('active');
-                
-                // Scroll to section
-                const targetId = this.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                
-                window.scrollTo({
-                    top: targetSection.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            });
-        });
-        
-        // Update active nav link on scroll
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('nav a');
-            
-            let current = '';
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                
-                if (scrollY >= sectionTop - 100) {
-                    current = section.getAttribute('id');
-                }
-            });
-            
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      background: rgba(16, 37, 31, .92);
+      backdrop-filter: blur(16px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 28px;
+    }
+    .brand {
+      color: #fff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .brand span { color: var(--mint); }
+    .nav { display: flex; align-items: center; gap: 26px; }
+    .nav a {
+      color: #d6e6de;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav a:hover, .nav a.active { color: var(--mint); }
+    .nav-cta {
+      padding: 10px 16px;
+      border: 1px solid rgba(188,235,210,.4);
+      border-radius: 999px;
+    }
